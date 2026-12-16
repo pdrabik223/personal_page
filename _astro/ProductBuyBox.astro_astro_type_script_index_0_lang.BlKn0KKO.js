@@ -1,0 +1,1 @@
+import{r as e}from"./cart-store.D8upDN1r.js";e(document),document.querySelectorAll(`[data-buy-now]`).forEach(e=>{e.addEventListener(`click`,t=>{let n=document.getElementById(e.dataset.buyNow||``);n&&!n.disabled&&(t.preventDefault(),n.dataset.openCart=`false`,n.click(),window.location.href=e.href)})});

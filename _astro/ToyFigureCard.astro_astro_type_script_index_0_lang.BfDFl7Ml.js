@@ -1,0 +1,1 @@
+import{r as e}from"./cart-store.D8upDN1r.js";function t(){e(document),document.querySelectorAll(`[data-toy-wish]:not([data-wish-bound])`).forEach(e=>{e.dataset.wishBound=``,e.addEventListener(`click`,()=>{e.setAttribute(`aria-pressed`,String(e.getAttribute(`aria-pressed`)!==`true`))})})}t(),document.addEventListener(`astro:page-load`,t);
