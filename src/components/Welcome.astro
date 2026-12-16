@@ -1,0 +1,83 @@
+---
+import Background from "./Background.astro";
+import LinkCard, { type LinkProps } from "./LinkCard.astro";
+
+import { Links } from "./LinksMap.astro";
+import SearchBar from "./SearchBar.astro";
+---
+
+<div id="container">
+	<main>
+		<Background />
+		<section id="hero">
+			<SearchBar />
+			<section id="links">
+				{Links.map((props) => (
+					<LinkCard
+						title={props.title}
+						subtitle={props.subtitle}
+						description={props.description}
+						link={props.link}
+						badges={props.badges}
+						primaryColor={props.primaryColor}
+						hidden={props.hidden}
+					/>
+				))}
+			</section>
+		</section>
+	</main>
+</div>
+
+<style>
+	#container {
+		font-family:
+			Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial,
+			sans-serif;
+		height: 100%;
+	}
+
+	main {
+		position: relative;
+		z-index: 1;
+		height: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	#hero {
+		display: flex;
+		align-items: start;
+		flex-direction: column;
+		justify-content: flex-start;
+		padding: 16px;
+	}
+
+	#links {
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: stretch;
+
+		width: 100%;
+		margin: 0 auto;
+		padding: 20px;
+		box-sizing: border-box;
+	}
+
+	@media screen and (max-width: 768px) {
+		#container {
+			display: flex;
+			flex-direction: column;
+		}
+
+		#hero {
+			display: block;
+			flex: 1;
+			width: 100%;
+			min-width: 0;
+			box-sizing: border-box;
+			padding-top: 10%;
+		}
+	}
+</style>

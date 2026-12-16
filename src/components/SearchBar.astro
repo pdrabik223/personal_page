@@ -1,0 +1,200 @@
+---
+---
+
+<div class="search-widget">
+    <div class="search-box">
+        <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+            type="search"
+            id="dict-search-input"
+            placeholder="Search items..."
+            autocomplete="off"
+        />
+        <kbd class="shortcut-badge" id="shortcut-hint">
+            ⌘K
+        </kbd>
+    </div>
+</div>
+
+<p id="empty-state" class="empty-state" hidden>
+    No matching results found.
+</p>
+<script>
+    const input = document.getElementById(
+        "dict-search-input",
+    ) as HTMLInputElement | null;
+    const emptyState = document.getElementById("empty-state");
+    const shortcutHint = document.getElementById("shortcut-hint");
+    const cards = Array.from(
+        document.querySelectorAll<HTMLElement>("#links .link-card"),
+    );
+
+    // Adjust shortcut badge for Windows/Linux
+    if (shortcutHint && !navigator.platform.toUpperCase().includes("MAC")) {
+        shortcutHint.textContent = "Ctrl K";
+    }
+
+    input?.addEventListener("input", (e) => {
+        const query = (e.target as HTMLInputElement).value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+            const isMatch = (card.dataset.searchText ?? "").includes(query);
+            card.hidden = !isMatch;
+            if (isMatch) {
+                visibleCount++;
+            }
+        });
+
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+    });
+
+    // Keyboard shortcut (Cmd+K or Ctrl+K)
+    document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            input?.focus();
+        }
+    });
+</script>
+
+<script>
+    const input = document.getElementById(
+        "dict-search-input",
+    ) as HTMLInputElement | null;
+    const emptyState = document.getElementById("empty-state");
+    const shortcutHint = document.getElementById("shortcut-hint");
+    const cards = Array.from(
+        document.querySelectorAll<HTMLElement>("#links .link-card"),
+    );
+
+    // Adjust shortcut badge for Windows/Linux
+    if (shortcutHint && !navigator.platform.toUpperCase().includes("MAC")) {
+        shortcutHint.textContent = "Ctrl K";
+    }
+
+    input?.addEventListener("input", (e) => {
+        const query = (e.target as HTMLInputElement).value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+            const isMatch = (card.dataset.searchText ?? "").includes(query);
+            card.hidden = !isMatch;
+            if (isMatch) {
+                visibleCount++;
+            }
+        });
+
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+    });
+
+    // Keyboard shortcut (Cmd+K or Ctrl+K)
+    document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            input?.focus();
+        }
+    });
+</script>
+<style>
+    .search-widget {
+        box-sizing: border-box;
+        width: min(720px, 100%);
+        max-width: 720px;
+        min-width: 0;
+        margin: 2rem auto;
+        font-family:
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 14px;
+        width: 18px;
+        height: 18px;
+        color: #eef0fd;
+        pointer-events: none;
+    }
+
+    #dict-search-input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.75rem 4.5rem 0.75rem 2.6rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: #f6f6f6;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 20px;
+        background: linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.14),
+            rgba(255, 255, 255, 0.04) 55%,
+            rgba(99, 102, 241, 0.07)
+        );
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s,
+            background 0.2s;
+    }
+
+    #dict-search-input::placeholder {
+        color: rgba(236, 236, 236, 0.58);
+    }
+
+    #dict-search-input:focus {
+        outline: none;
+        border-color: rgba(129, 140, 248, 0.58);
+        background: linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.22),
+            rgba(255, 255, 255, 0.06) 55%,
+            rgba(99, 102, 241, 0.12)
+        );
+        box-shadow:
+            0 0 0 3px rgba(99, 102, 241, 0.17),
+            0 0 24px rgba(99, 102, 241, 0.16);
+    }
+
+    .shortcut-badge {
+        position: absolute;
+        right: 12px;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.75rem;
+        font-family: inherit;
+        color: rgba(236, 236, 236, 0.72);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        pointer-events: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: #6b7280;
+        padding: 2rem;
+    }
+</style>

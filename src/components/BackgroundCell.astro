@@ -1,0 +1,32 @@
+---
+import astroLogo from "../assets/astro.svg";
+import background from "../assets/background.svg";
+import LinkCard from "./LinkCard.astro";
+
+const getColor = (isAlive: boolean) => {
+    return isAlive ? "rgba(255, 0, 0, 1)" : "rgba(0, 0, 0, 1)";
+};
+
+interface Cell {
+    size: number;
+    isAlive: boolean;
+}
+
+const { size, isAlive } = Astro.props;
+---
+
+<div
+    class="cell"
+    style={`
+    --cell-color: ${getColor(isAlive)};
+        height:${size}px;
+        width:${size}px;
+        z-index:2;
+    `}
+></div>
+
+<style>
+    .cell {
+        background-color: var(--cell-color);
+    }
+</style>

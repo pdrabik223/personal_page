@@ -1,0 +1,242 @@
+---
+import { type LinkCardBadge, type LinkProps } from "./LinkCard.astro";
+
+export const softColors = {
+    // Whites & Neutrals
+    ivory: "#FFFFF0",
+    cream: "#FFFDD0",
+    vanilla: "#F3E5AB",
+    offWhite: "#FAF9F6",
+    warmBeige: "#F5F0E8",
+    sand: "#E6D5C3",
+    champagne: "#F7E7CE",
+    taupe: "#C9B8A8",
+
+    // Pinks
+    babyPink: "#F4C2C2",
+    blushPink: "#F8C8DC",
+    pastelPink: "#FFD1DC",
+    powderPink: "#FADADD",
+    rosePink: "#F7A8B8",
+    dustyRose: "#DCAE96",
+    mauvePink: "#E0B0B0",
+    cottonCandy: "#FFB7D5",
+
+    // Reds
+    paleRed: "#F4A6A6",
+    roseRed: "#E8A0A0",
+    coralPink: "#F6A6A6",
+    salmon: "#FFAFA0",
+    softTerracotta: "#DFA18B",
+
+    // Oranges
+    peach: "#FFE5B4",
+    apricot: "#FBCEB1",
+    softOrange: "#FFD8B1",
+    melon: "#F7C6A3",
+    paleCoral: "#FAD6BF",
+
+    // Yellows
+    butterYellow: "#FFF1A8",
+    pastelYellow: "#FDFD96",
+    lemonCream: "#FFFACD",
+    paleGold: "#F5DEB3",
+    softMustard: "#E6D69A",
+
+    // Greens
+    mintGreen: "#BDFCC9",
+    pastelGreen: "#C1E1C1",
+    sageGreen: "#B2AC88",
+    seaFoam: "#B2D8C6",
+    pistachio: "#D5E6A5",
+    celadon: "#ACE1AF",
+    eucalyptus: "#B7C9B8",
+    softOlive: "#C5C9A5",
+
+    // Blues
+    babyBlue: "#BFEFFF",
+    powderBlue: "#B0E0E6",
+    pastelBlue: "#AEC6CF",
+    skyBlue: "#C4E4F5",
+    iceBlue: "#E0F7FA",
+    periwinkle: "#C5CBEF",
+    dustyBlue: "#A6BBD0",
+    softTeal: "#A8DADC",
+
+    // Purples
+    lavender: "#E6E6FA",
+    lilac: "#C8A2C8",
+    pastelPurple: "#D8BFD8",
+    wisteria: "#C9A0DC",
+    mauve: "#E0B0FF",
+    thistle: "#D8BFD8",
+    softViolet: "#DCD0FF",
+    orchidMist: "#E6CFEA",
+
+    // Browns
+    latte: "#C8AD7F",
+    caramel: "#D6A77A",
+    mocha: "#BCA18D",
+    cocoa: "#C3A18A",
+    softChocolate: "#A98467",
+
+    // Grays
+    pearlGray: "#EAEAEA",
+    cloudGray: "#DCDCDC",
+    silver: "#C0C0C0",
+    warmGray: "#D3CEC4",
+    blueGray: "#B0C4DE",
+
+    // custom
+    rsBlue: "#2465ec",
+    noliaOrange: "#f6a31c",
+    ghGray: "#ececec",
+};
+
+export const Badge = {
+    new: {
+        badgeText: "New",
+        badgeColor: softColors.skyBlue,
+    },
+    socialMedia: {
+        badgeText: "Social Media",
+        badgeColor: softColors.apricot,
+    },
+    personal: {
+        badgeText: "Personal",
+        badgeColor: softColors.apricot,
+    },
+    forProfit: {
+        badgeText: "For Profit",
+        badgeColor: softColors.apricot,
+    },
+    nolia: {
+        badgeText: "Nolia",
+        badgeColor: softColors.noliaOrange,
+    },
+    randomScience: {
+        badgeText: "Random Science",
+        badgeColor: softColors.rsBlue,
+    },
+    repo: {
+        badgeText: "GitHub repo",
+        badgeColor: softColors.ghGray,
+    },
+    ghPage: {
+        badgeText: "GitHub page",
+        badgeColor: softColors.ghGray,
+    },
+} as const satisfies Record<string, LinkCardBadge>;
+
+export const Links: LinkProps[] = [
+    {
+        title: "Private GitHub",
+        primaryColor: softColors.ghGray,
+        subtitle:
+            "Personal projects, mainly random for-fun stuff, almost newer finished",
+        description: "Github handle: @pdrabik223",
+        link: "https://github.com/pdrabik223",
+        badges: [Badge.new, Badge.socialMedia],
+    },
+    {
+        title: "Random Science GitHub",
+        primaryColor: softColors.ghGray,
+        subtitle: "Mostly for profit project,  by Random Science team",
+        link: "https://github.com/randomscience",
+        badges: [Badge.new, Badge.socialMedia],
+    },
+    {
+        title: "Random Science",
+        primaryColor: softColors.rsBlue,
+        subtitle: "Home page for Random science org",
+        description:
+            "Random Science focuses on IT Research and Development, the dream is to provide Complete IT / Data Science service. As of now, we don't have a team, and only one client.",
+        link: "https://randomscience.org",
+        badges: [Badge.randomScience],
+    },
+    {
+        title: "Nolia",
+        primaryColor: softColors.noliaOrange,
+        subtitle: "Home page for Nolia",
+        description:
+            "Nolia is a marketplace for senior adjacent service providers, still under active development.",
+        link: "https://noliacare.com",
+        badges: [Badge.new, Badge.nolia],
+    },
+    {
+        title: "Nolia app Prod",
+        primaryColor: softColors.noliaOrange,
+        subtitle: "Entry point of Nolia app",
+        description: "Production deployment of Nolia app",
+        link: "https://app.noliacare.com",
+        badges: [Badge.new],
+    },
+    {
+        title: "Linked in",
+        primaryColor: "#0a66c2",
+        subtitle: "My Linked in account",
+        description: "I rarely use it",
+        link: "https://www.linkedin.com/in/drabikpiotr/",
+        badges: [Badge.socialMedia],
+    },
+    {
+        title: "ORCiD",
+        primaryColor: "#a6ce39",
+        subtitle: "My publications registered in ORCiD",
+        description: "I'm planning publishing more in the future",
+        link: "https://orcid.org/0009-0002-4297-5968",
+        badges: [Badge.socialMedia],
+    },
+    {
+        title: "Gmail",
+        primaryColor: "#FBBC04",
+        subtitle: "My private gmail address",
+        description: "I Usually respond in matter of hours",
+        link: "https://mail.google.com/mail/?view=cm&fs=1&to=pdrabik223%40gmail.com",
+        badges: [Badge.socialMedia, Badge.personal],
+    },
+    {
+        title: "Random Science email",
+        primaryColor: softColors.rsBlue,
+        subtitle: "My corporate address",
+        description: "I get a lot of spam",
+        link: "https://mail.google.com/mail/?view=cm&fs=1&to=piotr.drabik%40randomscience.org",
+        badges: [Badge.socialMedia, Badge.randomScience, Badge.forProfit],
+    },
+    {
+        title: "Nolia email",
+        primaryColor: softColors.noliaOrange,
+        subtitle: "My second corporate address",
+        description: "",
+        link: "https://mail.google.com/mail/?view=cm&fs=1&to=piotr.drabik%40noliacare.org",
+        badges: [Badge.socialMedia, Badge.nolia, Badge.forProfit],
+    },
+    {
+        title: "Discord Account",
+        primaryColor: "#5865F2",
+        subtitle:
+            "My discord account, for both personal and private communications",
+        description: "",
+        link: "https://discord.com/users/1012391544474587219",
+        badges: [Badge.socialMedia, Badge.personal, Badge.forProfit],
+    },
+    {
+        title: "Nolia DB tools",
+        primaryColor: softColors.noliaOrange,
+        subtitle: "Nolia basic database exploration tool",
+        description:
+            "Requires admin access to database",
+        link: "https://randomscience.github.io/nolia_erp_investigation/",
+        badges: [Badge.forProfit, Badge.ghPage, Badge.nolia],
+    },
+    {
+        title: "Excel row rotator",
+        primaryColor: softColors.noliaOrange,
+        subtitle: "One day I had to 'rotate' hundreds of excel rows into columns",
+        description:
+            "Requires admin access to database",
+        link: "https://randomscience.github.io/nolia_erp_investigation/",
+        badges: [Badge.forProfit, Badge.ghPage, Badge.nolia],
+    },
+];
+---

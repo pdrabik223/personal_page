@@ -1,0 +1,73 @@
+---
+import astroLogo from "../assets/astro.svg";
+import background from "../assets/background.svg";
+import LinkCard from "./LinkCard.astro";
+import BackgroundCell from "./BackgroundCell.astro";
+const CELL_SIZE = 21;
+---
+
+<div class="full-screen">
+    <div class="grid">
+        <!-- <BackgroundCell size={CELL_SIZE} isAlive={true} /> -->
+    </div>
+</div>
+
+<style>
+    .full-screen {
+        z-index: -1;
+        position: fixed;
+        inset: 0;
+        background: rgba(31, 31, 49, 0.982);
+    }
+
+    .grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+        gap: 20px;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+</style>
+
+<script>
+    const CELL_SIZE = 21;
+    const GAP = 4;
+
+    const grid = document.getElementById("cells-grid");
+
+    function getCells() {
+        const columns = Math.floor(
+            (window.innerWidth + GAP) / (CELL_SIZE + GAP),
+        );
+
+        const rows = Math.floor((window.innerHeight + GAP) / (CELL_SIZE + GAP));
+
+        return Array.from({ length: columns * rows }, () => ({
+            size: CELL_SIZE,
+            isAlive: Math.random() > 0.5,
+        }));
+    }
+
+    function renderCells() {
+        const cells = getCells();
+        if (grid !== null) {
+            grid.replaceChildren();
+
+            cells.forEach((cell) => {
+                const element = document.createElement("div");
+                element.className = "cell";
+                element.dataset.alive = String(cell.isAlive);
+                grid.appendChild(element);
+            });
+        }
+    }
+
+    renderCells();
+
+    window.addEventListener("resize", renderCells);
+</script>

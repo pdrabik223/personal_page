@@ -1,0 +1,41 @@
+---
+interface Props {
+    title: string;
+    links: [any];
+}
+
+const { title, links } = Astro.props;
+---
+
+<div id="LinkSection">
+    <h1 style="color:#ececec">{title}</h1>
+    <section id="links">{links}</section>
+</div>
+
+<style>
+    h1 {
+        font-size: 22px;
+        margin-top: 0.25em;
+    }
+
+    #links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    #links a {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+</style>
