@@ -1,5 +1,6 @@
 {
   "name": "personal_page",
+  "homepage": "https://pdrabik223.github.io/personal_page",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,10 +10,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "gh-pages -d build",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.5.2",
-    "astro-component-kit": "^0.11.2"
+    "astro-component-kit": "^0.11.2",
+    "gh-pages": "^6.3.0",
+    "three": "^0.187.0"
   }
 }
