@@ -29,6 +29,7 @@ const {
 
 <span
     class="link-card"
+    data-badge-text={badges.map(({ badgeText }) => badgeText).join(" ").toLowerCase()}
     data-search-text={[
         title,
         subtitle,

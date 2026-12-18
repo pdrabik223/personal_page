@@ -91,12 +91,22 @@ export const softColors = {
     rsBlue: "#2465ec",
     noliaOrange: "#f6a31c",
     ghGray: "#ececec",
+    badgeGray: "#c0c0c0",
+    fusionOrange: "#ff6b00",
 };
 
 export const Badge = {
     new: {
         badgeText: "New",
         badgeColor: softColors.skyBlue,
+    },
+    deprecated: {
+        badgeText: "Deprecated",
+        badgeColor: softColors.ghGray,
+    },
+    fusion: {
+        badgeText: "Fusion Design",
+        badgeColor: softColors.fusionOrange,
     },
     socialMedia: {
         badgeText: "Social Media",
@@ -106,8 +116,8 @@ export const Badge = {
         badgeText: "Personal",
         badgeColor: softColors.apricot,
     },
-    forProfit: {
-        badgeText: "For Profit",
+    commercial: {
+        badgeText: "Commercial",
         badgeColor: softColors.apricot,
     },
     nolia: {
@@ -121,6 +131,10 @@ export const Badge = {
     repo: {
         badgeText: "GitHub repo",
         badgeColor: softColors.ghGray,
+    },
+    fusionRepo: {
+        badgeText: "Fusion repo",
+        badgeColor: softColors.fusionOrange,
     },
     ghPage: {
         badgeText: "GitHub page",
@@ -136,14 +150,14 @@ export const Links: LinkProps[] = [
             "Personal projects, mainly random for-fun stuff, almost newer finished",
         description: "Github handle: @pdrabik223",
         link: "https://github.com/pdrabik223",
-        badges: [Badge.new, Badge.socialMedia],
+        badges: [Badge.socialMedia],
     },
     {
         title: "Random Science GitHub",
         primaryColor: softColors.ghGray,
         subtitle: "Mostly for profit project,  by Random Science team",
         link: "https://github.com/randomscience",
-        badges: [Badge.new, Badge.socialMedia],
+        badges: [Badge.socialMedia],
     },
     {
         title: "Random Science",
@@ -161,7 +175,7 @@ export const Links: LinkProps[] = [
         description:
             "Nolia is a marketplace for senior adjacent service providers, still under active development.",
         link: "https://noliacare.com",
-        badges: [Badge.new, Badge.nolia],
+        badges: [Badge.nolia],
     },
     {
         title: "Nolia app Prod",
@@ -169,7 +183,76 @@ export const Links: LinkProps[] = [
         subtitle: "Entry point of Nolia app",
         description: "Production deployment of Nolia app",
         link: "https://app.noliacare.com",
-        badges: [Badge.new],
+        badges: [Badge.nolia],
+    },
+    {
+        title: "Blokus",
+        primaryColor: "#b25050",
+        subtitle: "Web version of hit 'Blokus' board game",
+        description:
+            "Still under, slow development. Main goal is to write solver for the game. Current approaches work, but are still are worse than a human player.",
+        link: "https://pdrabik223.github.io/block_it/",
+        badges: [Badge.ghPage, Badge.personal],
+    },
+    {
+        title: "Chess v5",
+        primaryColor: "#909090",
+        subtitle:
+            "Fifth iteration of my smart chess board with custom chess engine.",
+        description:
+            "Version 5 uses halotron to detect pieces, I tested this approach, and it works well.",
+        link: "https://github.com/pdrabik223/chess_mk5",
+        badges: [Badge.repo, Badge.personal],
+    },
+    {
+        title: "Inverse reverse clock",
+        primaryColor: "#e54242",
+        subtitle: "Yet another clock",
+        description: "This one spins in two directions at once",
+        link: "https://github.com/pdrabik223/reverse_clock",
+        badges: [Badge.repo, Badge.personal],
+    },
+    {
+        title: "Horn of plenty",
+        primaryColor: "#d9ccc5",
+        subtitle: "Vikings horn that when blown, calls you're mates ",
+        description:
+            "The backend is not working, I need to fix a bunch of stuff",
+        link: "https://github.com/pdrabik223/reverse_clock",
+        badges: [Badge.repo, Badge.personal],
+    },
+    {
+        title: "V-byte encoding",
+        primaryColor: "#909090",
+        subtitle: "Variable byte encoding example",
+        description:
+            "This web app implements custom Variable-byte encoding, for passing information to board using pieces.",
+        link: "https://pdrabik223.github.io/chess_mk5/",
+        badges: [Badge.ghPage, Badge.personal],
+    },
+    {
+        title: "Main",
+        primaryColor: softColors.fusionOrange,
+        subtitle: "My main Fusion 360 projects repository",
+        description: "My current repo, previous was registered to ",
+        link: "https://gmail5379872.autodesk360.com/g/",
+        badges: [Badge.fusion, Badge.fusionRepo],
+    },
+    {
+        title: "Detonation",
+        primaryColor: softColors.fusionOrange,
+        subtitle: "Old, deprecated Fusion projects repository",
+        description: "Contains first projects, and stuff I made for lab",
+        link: "https://myedu6196.autodesk360.com/g/projects/D20201218363699156/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uWE1xTXFWSEtRV2FrTktISEpqOEJyUQ==",
+        badges: [Badge.fusion, Badge.fusionRepo],
+    },
+    {
+        title: "Work Drive",
+        primaryColor: softColors.rsBlue,
+        subtitle: "Drive space for commercial projects",
+        description: "Production deployment of Nolia app",
+        link: "https://work.randomscience.org",
+        badges: [Badge.nolia, Badge.randomScience, Badge.commercial],
     },
     {
         title: "Linked in",
@@ -201,7 +284,7 @@ export const Links: LinkProps[] = [
         subtitle: "My corporate address",
         description: "I get a lot of spam",
         link: "https://mail.google.com/mail/?view=cm&fs=1&to=piotr.drabik%40randomscience.org",
-        badges: [Badge.socialMedia, Badge.randomScience, Badge.forProfit],
+        badges: [Badge.socialMedia, Badge.randomScience, Badge.commercial],
     },
     {
         title: "Nolia email",
@@ -209,7 +292,7 @@ export const Links: LinkProps[] = [
         subtitle: "My second corporate address",
         description: "",
         link: "https://mail.google.com/mail/?view=cm&fs=1&to=piotr.drabik%40noliacare.org",
-        badges: [Badge.socialMedia, Badge.nolia, Badge.forProfit],
+        badges: [Badge.socialMedia, Badge.nolia, Badge.commercial],
     },
     {
         title: "Discord Account",
@@ -218,25 +301,24 @@ export const Links: LinkProps[] = [
             "My discord account, for both personal and private communications",
         description: "",
         link: "https://discord.com/users/1012391544474587219",
-        badges: [Badge.socialMedia, Badge.personal, Badge.forProfit],
+        badges: [Badge.socialMedia, Badge.personal, Badge.commercial],
     },
     {
         title: "Nolia DB tools",
         primaryColor: softColors.noliaOrange,
         subtitle: "Nolia basic database exploration tool",
-        description:
-            "Requires admin access to database",
+        description: "Requires admin access to database",
         link: "https://randomscience.github.io/nolia_erp_investigation/",
-        badges: [Badge.forProfit, Badge.ghPage, Badge.nolia],
+        badges: [Badge.commercial, Badge.ghPage, Badge.nolia],
     },
     {
         title: "Excel row rotator",
         primaryColor: softColors.noliaOrange,
-        subtitle: "One day I had to 'rotate' hundreds of excel rows into columns",
-        description:
-            "Requires admin access to database",
+        subtitle:
+            "One day I had to 'rotate' hundreds of excel rows into columns",
+        description: "Requires admin access to database",
         link: "https://randomscience.github.io/nolia_erp_investigation/",
-        badges: [Badge.forProfit, Badge.ghPage, Badge.nolia],
+        badges: [Badge.commercial, Badge.ghPage, Badge.nolia],
     },
 ];
 ---

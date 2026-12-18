@@ -4,6 +4,7 @@ import LinkCard from "./LinkCard.astro";
 
 import { Links } from "./LinksMap.astro";
 import SearchBar from "./SearchBar.astro";
+import TagSelect from "./TagSelect.astro";
 ---
 
 <div id="container">
@@ -11,6 +12,7 @@ import SearchBar from "./SearchBar.astro";
 		<Background />
 		<section id="hero">
 			<SearchBar />
+			<TagSelect />
 			<section id="links">
 				{Links.map((props) => (
 					<LinkCard
