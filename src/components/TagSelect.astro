@@ -1,0 +1,123 @@
+---
+import { Badge, Links } from "./LinksMap.astro";
+
+const badgeNames = Array.from(
+    new Set(
+        Links.flatMap((link) => link.badges ?? []).map(
+            (badge) => badge.badgeText,
+        ),
+    ),
+);
+
+const badges = badgeNames.map((badgeText) =>
+    Object.values(Badge).find((badge) => badge.badgeText === badgeText),
+);
+---
+
+<div id="tag-select" aria-label="Filter links by badge">
+    {badges.map((badge) =>
+        badge ? (
+            <button
+                type="button"
+                class="tag-badge"
+                data-tag={badge.badgeText.toLowerCase()}
+                aria-pressed="false"
+            >
+                {badge.badgeText}
+            </button>
+        ) : null,
+    )}
+</div>
+
+<script>
+    const tagSelect = document.getElementById("tag-select");
+    const input = document.getElementById(
+        "dict-search-input",
+    ) as HTMLInputElement | null;
+    const emptyState = document.getElementById("empty-state");
+    const cards = Array.from(
+        document.querySelectorAll<HTMLElement>("#links .link-card"),
+    );
+
+    const applyFilters = () => {
+        const query = input?.value.trim().toLowerCase() ?? "";
+        const selectedTags = Array.from(
+            tagSelect?.querySelectorAll<HTMLButtonElement>(
+                ".tag-badge[aria-pressed='true']",
+            ) ?? [],
+        ).map((button) => button.dataset.tag ?? "");
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+            const matchesSearch = (card.dataset.searchText ?? "").includes(
+                query,
+            );
+            const badgeText = ` ${card.dataset.badgeText ?? ""} `;
+            const matchesTags =
+                selectedTags.length === 0 ||
+                selectedTags.some((tag) =>
+                    badgeText.includes(` ${tag} `),
+                );
+            const isMatch = matchesSearch && matchesTags;
+
+            card.hidden = !isMatch;
+            if (isMatch) visibleCount++;
+        });
+
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+    };
+
+    tagSelect?.addEventListener("click", (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+            ".tag-badge",
+        );
+        if (!button) return;
+
+        const isActive = button.getAttribute("aria-pressed") === "true";
+        button.setAttribute("aria-pressed", String(!isActive));
+        applyFilters();
+    });
+
+    input?.addEventListener("input", applyFilters);
+</script>
+
+<style>
+    #tag-select {
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: min(720px, 100%);
+        max-width: 720px;
+        margin: 0 auto 1.25rem;
+    }
+
+    .tag-badge {
+        padding: 4px 9px;
+        border: 1px solid rgba(192, 192, 192, 0.45);
+        border-radius: 999px;
+        background: rgba(192, 192, 192, 0.16);
+        color: #c0c0c0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        font-family: inherit;
+        cursor: pointer;
+        transition:
+            background 0.2s,
+            border-color 0.2s,
+            color 0.2s;
+    }
+
+    .tag-badge:hover,
+    .tag-badge[aria-pressed="true"] {
+        border-color: #c0c0c0;
+        background: rgba(192, 192, 192, 0.28);
+        color: #ececec;
+    }
+
+    .tag-badge:focus-visible {
+        outline: 2px solid #c0c0c0;
+        outline-offset: 2px;
+    }
+</style>
