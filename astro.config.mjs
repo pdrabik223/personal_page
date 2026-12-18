@@ -4,6 +4,6 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 
-    base: '/scrappy_investigation/',
-
+    site: 'https://pdrabik223.github.io',
+    base: 'personal_page'
 });

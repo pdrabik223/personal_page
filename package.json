@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "gh-pages -d build",
+    "deploy": "gh-pages -d dist",
     "astro": "astro"
   },
   "dependencies": {
