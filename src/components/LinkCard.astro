@@ -129,6 +129,10 @@ const dateRange = startDate
         position: relative;
         width: 100%;
         padding-bottom: 2.5rem;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
 
         background: linear-gradient(
             135deg,
@@ -154,10 +158,12 @@ const dateRange = startDate
             rgba(255, 255, 255, 0.06) 55%,
             color-mix(in srgb, var(--card-primary) 20%, transparent)
         );
-        border-color: color-mix(in srgb, var(--card-primary) 68%, white);
+        border-color: var(--card-primary);
         box-shadow:
+            0 0 0 1px var(--card-primary),
+            0 0 18px color-mix(in srgb, var(--card-primary) 65%, transparent),
             0 20px 50px rgba(0, 0, 0, 0.5),
-            0 0 24px color-mix(in srgb, var(--card-primar y) 35%, transparent);
+            0 0 24px color-mix(in srgb, var(--card-primary) 35%, transparent);
     }
 
     @media (max-width: 400px) {
