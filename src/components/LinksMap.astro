@@ -93,11 +93,16 @@ export const softColors = {
     ghGray: "#ececec",
     badgeGray: "#c0c0c0",
     fusionOrange: "#ff6b00",
+    llmPurple: "#c832ff",
 };
 
 export const Badge = {
     new: {
         badgeText: "New",
+        badgeColor: softColors.skyBlue,
+    },
+    usesLLM: {
+        badgeText: "Llm",
         badgeColor: softColors.skyBlue,
     },
     deprecated: {
@@ -178,7 +183,7 @@ export const Links: LinkProps[] = [
         description:
             "Nolia is a marketplace for senior adjacent service providers, still under active development.",
         link: "https://noliacare.com",
-        badges: [Badge.nolia],
+        badges: [Badge.nolia, Badge.commercial],
         startDate: new Date(2026, 1, 1),
     },
     {
@@ -187,7 +192,7 @@ export const Links: LinkProps[] = [
         subtitle: "Entry point of Nolia app",
         description: "Production deployment of Nolia app",
         link: "https://app.noliacare.com",
-        badges: [Badge.nolia],
+        badges: [Badge.nolia, Badge.usesLLM, Badge.commercial],
         startDate: new Date(2026, 3, 1),
     },
     {
@@ -217,6 +222,14 @@ export const Links: LinkProps[] = [
         description: "This one spins in two directions at once",
         link: "https://github.com/pdrabik223/reverse_clock",
         badges: [Badge.repo, Badge.personal],
+    },
+    {
+        title: "Web info scrapper",
+        primaryColor: "#ad33ff",
+        subtitle: "Yet another interface for LLM's",
+        description: "This one this one is is made to simplify data research and parsing to excel tables. I honestly believe that this interface might be interesting approach.",
+        link: "https://randomscience.github.io/scrappy_investigation/",
+        badges: [Badge.ghPage, Badge.new, Badge.commercial, Badge.usesLLM],
     },
     {
         title: "Horn of plenty",
@@ -266,7 +279,7 @@ export const Links: LinkProps[] = [
         subtitle: "My Linked in account",
         description: "I rarely use it",
         link: "https://www.linkedin.com/in/drabikpiotr/",
-        badges: [Badge.socialMedia],
+        badges: [Badge.socialMedia, Badge.commercial],
     },
     {
         title: "ORCiD",
@@ -274,7 +287,7 @@ export const Links: LinkProps[] = [
         subtitle: "My publications registered in ORCiD",
         description: "I'm planning publishing more in the future",
         link: "https://orcid.org/0009-0002-4297-5968",
-        badges: [Badge.socialMedia],
+        badges: [],
     },
     {
         title: "Gmail",
