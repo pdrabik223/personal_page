@@ -14,6 +14,8 @@ export interface LinkProps {
     badges?: LinkCardBadge[];
     primaryColor?: string;
     hidden?: boolean;
+    startDate?: Date;
+    endDate?: Date;
 }
 
 const {
@@ -24,12 +26,24 @@ const {
     badges = [],
     primaryColor = "#6366f1",
     hidden = false,
+    startDate,
+    endDate,
 } = Astro.props;
+
+const formatDate = (date: Date) =>
+    `${String(date.getMonth() + 1).padStart(2, "0")}.${date.getFullYear()}`;
+
+const dateRange = startDate
+    ? `${formatDate(startDate)} - ${endDate ? formatDate(endDate) : "now"}`
+    : undefined;
 ---
 
 <span
     class="link-card"
-    data-badge-text={badges.map(({ badgeText }) => badgeText).join(" ").toLowerCase()}
+    data-badge-text={badges
+        .map(({ badgeText }) => badgeText)
+        .join(" ")
+        .toLowerCase()}
     data-search-text={[
         title,
         subtitle,
@@ -70,6 +84,7 @@ const {
                     ))}
                 </div>
             )}
+            {dateRange && <span class="date-range">{dateRange}</span>}
         </GlassCard>
     </a>
 </span>
@@ -111,7 +126,13 @@ const {
     }
 
     :global(.link-card-surface.glass-card) {
+        position: relative;
         width: 100%;
+        padding-bottom: 2.5rem;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
 
         background: linear-gradient(
             135deg,
@@ -121,6 +142,15 @@ const {
         );
     }
 
+    .date-range {
+        position: absolute;
+        bottom: 12px;
+        right: 16px;
+        color: rgba(236, 236, 236, 0.72);
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
     :global(.link-card-surface.glass-card--hoverable:hover) {
         background: linear-gradient(
             135deg,
@@ -128,8 +158,10 @@ const {
             rgba(255, 255, 255, 0.06) 55%,
             color-mix(in srgb, var(--card-primary) 20%, transparent)
         );
-        border-color: color-mix(in srgb, var(--card-primary) 68%, white);
+        border-color: var(--card-primary);
         box-shadow:
+            0 0 0 1px var(--card-primary),
+            0 0 18px color-mix(in srgb, var(--card-primary) 65%, transparent),
             0 20px 50px rgba(0, 0, 0, 0.5),
             0 0 24px color-mix(in srgb, var(--card-primary) 35%, transparent);
     }
